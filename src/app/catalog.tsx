@@ -68,16 +68,6 @@ const entries = [
     tone: 'dark',
   },
   {
-    id: 'box',
-    pageTitle: 'CloudBin Lab · VM 装箱模拟',
-    pageDescription: '可回放、可解释的云厂商 VM 多维资源装箱教学模拟器。',
-    Page: lazyPage(() => import('../tools/box/App')),
-    title: 'VM 装箱模拟',
-    description: '模拟 VM 分配，比较主机资源利用率。',
-    kind: 'box',
-    tone: 'light',
-  },
-  {
     id: 'regex',
     pageTitle: '正则可视化 · Tool Box',
     pageDescription: '在浏览器中查看正则表达式结构、匹配范围与捕获组。',

@@ -341,54 +341,6 @@ footer {
   width: 38%;
 }
 
-.box-graphic {
-  margin-left: auto;
-  margin-right: auto;
-  width: min(100%, 220px);
-}
-
-.box-layer {
-  border: 2px solid var(--ink);
-  height: 64px;
-  left: 50%;
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(45deg) skew(-5deg, -5deg);
-  width: 64px;
-}
-
-.box-layer-one {
-  opacity: 0.25;
-  transform: translate(-78%, -72%) rotate(45deg) skew(-5deg, -5deg);
-}
-
-.box-layer-two {
-  opacity: 0.5;
-  transform: translate(-62%, -58%) rotate(45deg) skew(-5deg, -5deg);
-}
-
-.box-layer-three {
-  background: var(--paper);
-  box-shadow: 8px 8px 0 var(--orange);
-}
-
-.box-cube {
-  align-items: center;
-  background: var(--ink);
-  color: var(--paper);
-  display: flex;
-  font-family: var(--font-ui);
-  font-size: 11px;
-  height: 34px;
-  justify-content: center;
-  left: 50%;
-  letter-spacing: 0.1em;
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 34px;
-}
-
 .cidr-graphic {
   margin-left: auto;
   margin-right: auto;

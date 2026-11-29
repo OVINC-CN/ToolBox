@@ -73,14 +73,7 @@ function ToolGraphic({ kind }: { kind: string }) {
     );
   }
 
-  return (
-    <div className="tool-graphic box-graphic" aria-hidden="true">
-      <span className="box-layer box-layer-one" />
-      <span className="box-layer box-layer-two" />
-      <span className="box-layer box-layer-three" />
-      <span className="box-cube">VM</span>
-    </div>
-  );
+  return null;
 }
 
 export default function Home() {
