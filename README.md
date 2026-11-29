@@ -4,7 +4,7 @@
 
 <h1 align="center">Tool Box</h1>
 
-Tool Box 提供时间戳转换、UUID 生成、JSON 格式化、IP 网段转换、URL 编解码、VM 装箱模拟和正则可视化。每个工具有独立网址，数据处理在浏览器本地完成。
+Tool Box 提供时间戳转换、UUID 生成、JSON 格式化、IP 网段转换、URL 编解码和正则可视化。每个工具有独立网址，数据处理在浏览器本地完成。
 
 ## 开发与目录
 

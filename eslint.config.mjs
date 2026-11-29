@@ -65,11 +65,6 @@ export default defineConfig([
     rules: { 'no-console': ['error', { allow: ['warn'] }] },
   },
   {
-    files: ['src/tools/box/App.tsx'],
-    // 保留已有的“恢复示例”确认交互。
-    rules: { 'no-alert': 'off' },
-  },
-  {
     files: ['**/*.{ts,tsx}'],
     extends: [
       tseslint.configs.strictTypeChecked,

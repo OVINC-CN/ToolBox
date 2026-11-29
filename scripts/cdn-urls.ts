@@ -3,7 +3,7 @@ import { relative, resolve, sep } from 'node:path';
 import process, { argv, stderr, stdout } from 'node:process';
 
 // 与 src/app/main.tsx 和 src/app/catalog.tsx 中的页面路由同步。
-const toolPaths = ['/unix', '/uuid', '/json', '/cidr', '/urlencode', '/box', '/regex'];
+const toolPaths = ['/unix', '/uuid', '/json', '/cidr', '/urlencode', '/regex'];
 const pagePaths = [
   '/',
   ...toolPaths.flatMap(path => [path, `${path}/`]),
