@@ -1,6 +1,5 @@
 import 'reflect-metadata';
 import {
-  AuthorityInfoAccessExtension,
   AuthorityKeyIdentifierExtension,
   BasicConstraintsExtension,
   GeneralNames,
@@ -69,7 +68,6 @@ async function readCertificate(pemBody: string, index: number) {
       notAfter: x509.notAfter.toISOString(),
       fingerprint,
       names,
-      ocspUrls: [...new Set(x509.getExtension(AuthorityInfoAccessExtension)?.ocsp.filter(name => name.type === 'url').map(name => name.value))],
       label: x509.subjectName.getField('CN')[0] ?? (subject || names[0]?.value || '无主题名称'),
       isCa: x509.getExtension(BasicConstraintsExtension)?.ca ?? false,
       keyId: x509.getExtension(SubjectKeyIdentifierExtension)?.keyId,
@@ -119,9 +117,10 @@ async function findIssuer(certificate: Certificate, candidates: Certificate[]): 
 
 export async function parseCertificateChains(input: string) {
   const pemPattern = /-----BEGIN CERTIFICATE-----([^-]*)-----END CERTIFICATE-----/g;
-  const ocspPattern = /-----BEGIN OCSP RESPONSE-----([^-]*)-----END OCSP RESPONSE-----/g;
+  // Ignore the response blocks appended by older exports.
+  const legacyResponsePattern = /-----BEGIN OCSP RESPONSE-----[^-]*-----END OCSP RESPONSE-----/g;
   const blocks = [...input.matchAll(pemPattern)];
-  if (input.includes('-----BEGIN CERTIFICATE-----') && input.replace(pemPattern, '').replace(ocspPattern, '').trim()) {
+  if (input.includes('-----BEGIN CERTIFICATE-----') && input.replace(pemPattern, '').replace(legacyResponsePattern, '').trim()) {
     throw new Error('仅可导入完整的 PEM 证书块，请检查证书的起止标记和多余内容。');
   }
   if (blocks.length === 0) {
@@ -173,13 +172,5 @@ export async function parseCertificateChains(input: string) {
       chains.push(followChain(certificate));
     }
   }
-  const ocspResponses = [...input.matchAll(ocspPattern)].flatMap((block) => {
-    try {
-      return [Uint8Array.from(atob(block[1]), character => character.charCodeAt(0)).buffer];
-    }
-    catch {
-      return [];
-    }
-  });
-  return { chains, count: certificates.length, ocspResponses };
+  return { chains, count: certificates.length };
 }
