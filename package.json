@@ -23,11 +23,16 @@
     "@codemirror/view": "^6.36.5",
     "@eslint-community/regexpp": "4.12.2",
     "@lezer/highlight": "^1.2.1",
+    "@peculiar/asn1-ocsp": "3.1.0",
+    "@peculiar/asn1-schema": "3.1.0",
+    "@peculiar/asn1-x509": "3.1.0",
+    "@peculiar/x509": "3.1.0",
     "ipaddr.js": "2.5.0",
     "jsonc-parser": "^3.3.1",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "react-router": "^7.18.5"
+    "react-router": "^7.18.5",
+    "reflect-metadata": "0.2.2"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

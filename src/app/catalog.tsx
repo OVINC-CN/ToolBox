@@ -77,6 +77,16 @@ const entries = [
     kind: 'regex',
     tone: 'light',
   },
+  {
+    id: 'certificates',
+    pageTitle: '证书链解析 · Tool Box',
+    pageDescription: '在浏览器本地解析 PEM 证书链，逐层查看有效期、指纹与公钥。',
+    Page: lazyPage(() => import('../tools/certificates/App')),
+    title: '证书链解析',
+    description: '查看 TLS 证书链的层级、有效期、指纹和公钥。',
+    kind: 'certificates',
+    tone: 'dark',
+  },
 ] as const;
 
 export const tools = entries.map(entry => ({

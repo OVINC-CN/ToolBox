@@ -5,6 +5,18 @@ import { Link } from 'react-router';
 import { tools } from '../app/catalog';
 
 function ToolGraphic({ kind }: { kind: string }) {
+  if (kind === 'certificates') {
+    return (
+      <div className="tool-graphic certificates-graphic" aria-hidden="true">
+        <span className="certificate-face" />
+        <span className="certificate-link" />
+        <span className="certificate-face" />
+        <span className="certificate-link" />
+        <span className="certificate-face" />
+      </div>
+    );
+  }
+
   if (kind === 'regex') {
     return (
       <div className="tool-graphic regex-graphic" aria-hidden="true">
