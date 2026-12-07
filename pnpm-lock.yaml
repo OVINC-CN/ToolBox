@@ -36,15 +36,6 @@ importers:
       '@lezer/highlight':
         specifier: ^1.2.1
         version: 1.2.5
-      '@peculiar/asn1-ocsp':
-        specifier: 3.1.0
-        version: 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)
-      '@peculiar/asn1-schema':
-        specifier: 3.1.0
-        version: 3.1.0(asn1js@4.1.0)
-      '@peculiar/asn1-x509':
-        specifier: 3.1.0
-        version: 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)
       '@peculiar/x509':
         specifier: 3.1.0
         version: 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)
@@ -338,12 +329,6 @@ packages:
 
   '@peculiar/asn1-ecc@3.1.0':
     resolution: {integrity: sha512-bZ4OWLDvZfMHb4kYf0/iCq2Tf75lLRjDSH+NdzpwmnJVJ2ec3VHyp0P/bwSA1naw6/cQOdVaAH0wNANx1sq5lA==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    peerDependencies:
-      '@peculiar/asn1-schema': ^3.1.0
-
-  '@peculiar/asn1-ocsp@3.1.0':
-    resolution: {integrity: sha512-aTPcpDSBV6Kac1iuYUS68uRK+APuOmMYUt/yLmF5rG6vX+6G4Gh2XbJPsAkACuXvYHubBSYIahkDxNJZrrg0Sg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@peculiar/asn1-schema': ^3.1.0
@@ -2231,13 +2216,6 @@ snapshots:
       - asn1js
 
   '@peculiar/asn1-ecc@3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)':
-    dependencies:
-      '@peculiar/asn1-schema': 3.1.0(asn1js@4.1.0)
-      '@peculiar/asn1-x509': 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)
-    transitivePeerDependencies:
-      - asn1js
-
-  '@peculiar/asn1-ocsp@3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)':
     dependencies:
       '@peculiar/asn1-schema': 3.1.0(asn1js@4.1.0)
       '@peculiar/asn1-x509': 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)

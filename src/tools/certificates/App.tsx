@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Icon from '../../components/Icon';
 import { parseCertificateChains } from './certificates';
 import type { CertificateChain } from './certificates';
 import { makeDownloadCommand } from './download';
-import { checkRevocations } from './ocsp';
 
 type Inspection = Awaited<ReturnType<typeof parseCertificateChains>> & { checkedAt: number };
 
@@ -39,7 +38,7 @@ function DownloadCommand() {
   return (
     <section className="cert-panel" aria-labelledby="cert-download-heading">
       <h2 id="cert-download-heading">下载网站证书链</h2>
-      <p id="cert-domain-help">输入目标域名，端口默认为 443。在 macOS 或 Linux 终端运行生成的命令，需有 OpenSSL 和 curl。</p>
+      <p id="cert-domain-help">输入目标域名，端口默认为 443。在装有 OpenSSL 的 macOS 或 Linux 终端运行生成的命令。</p>
       <label className="cert-domain-label" htmlFor="cert-domain">域名</label>
       <input
         id="cert-domain"
@@ -61,11 +60,9 @@ function DownloadCommand() {
         </div>
       )}
       <p>
-        命令将网站发送的所有证书保存到当前目录的
-        <code>certificate-chain.pem</code>
-        。导入
-        <code>certificate-chain-with-ocsp.pem</code>
-        可一并读取命令取得的 OCSP 响应。输出会覆盖已有同名文件。
+        命令将网站发送的证书链保存到当前目录，以域名命名，例如
+        <code>example.com.pem</code>
+        。输出会覆盖已有同名文件。
       </p>
     </section>
   );
@@ -75,12 +72,11 @@ function formatDate(date: string) {
   return date.slice(0, 19).replace('T', ' ') + ' UTC';
 }
 
-function CertificateDetails({ certificate, checkedAt, initiallyOpen, ending, revoked }: {
+function CertificateDetails({ certificate, checkedAt, initiallyOpen, ending }: {
   certificate: CertificateChain['certificates'][number];
   checkedAt: number;
   initiallyOpen: boolean;
   ending?: CertificateChain['ending'];
-  revoked: boolean;
 }) {
   const { names, label, isCa, signatureAlgorithm, fingerprint, publicKeyAlgorithm, publicKeyPem } = certificate;
   const kind = ending === 'self-signed' ? (isCa ? '根证书' : '自签名证书') : (isCa ? '中间证书' : '站点证书');
@@ -94,10 +90,7 @@ function CertificateDetails({ certificate, checkedAt, initiallyOpen, ending, rev
         <Icon name="chevron" />
         <span className="cert-summary-title">
           <span className="cert-subject">{label}</span>
-          <span className="cert-tags">
-            <time className="cert-tag cert-expiry" dateTime={certificate.notAfter} data-danger={remainingDays <= 0}>{expiry}</time>
-            {revoked && <span className="cert-tag" data-danger="true">已吊销</span>}
-          </span>
+          <time className="cert-expiry" dateTime={certificate.notAfter} data-danger={remainingDays <= 0}>{expiry}</time>
         </span>
         <span className="cert-kind">{kind}</span>
       </summary>
@@ -144,16 +137,6 @@ function CertificateDetails({ certificate, checkedAt, initiallyOpen, ending, rev
         <dd>{fingerprint}</dd>
         <dt>公钥算法</dt>
         <dd>{keyAlgorithm}</dd>
-        {certificate.ocspUrls.length > 0 && (
-          <>
-            <dt>OCSP 地址</dt>
-            <dd>
-              <ul>
-                {certificate.ocspUrls.map(url => <li key={url}>{url}</li>)}
-              </ul>
-            </dd>
-          </>
-        )}
         <dt>公钥 PEM</dt>
         <dd>
           <pre><code>{publicKeyPem}</code></pre>
@@ -165,20 +148,6 @@ function CertificateDetails({ certificate, checkedAt, initiallyOpen, ending, rev
 }
 
 function CertificateResults({ result }: { result: Inspection }) {
-  const [revoked, setRevoked] = useState(() => new Set<string>());
-
-  useEffect(() => {
-    const controller = new AbortController();
-    void checkRevocations(result.chains, result.ocspResponses, controller.signal).then((status) => {
-      if (!controller.signal.aborted) {
-        setRevoked(status);
-      }
-    });
-    return () => {
-      controller.abort();
-    };
-  }, [result]);
-
   return (
     <section className="cert-panel cert-results" aria-labelledby="cert-results-heading">
       <h2 id="cert-results-heading">证书链</h2>
@@ -192,7 +161,6 @@ function CertificateResults({ result }: { result: Inspection }) {
                 checkedAt={result.checkedAt}
                 initiallyOpen={index === 0}
                 ending={index === certificates.length - 1 ? ending : undefined}
-                revoked={revoked.has(certificate.fingerprint)}
               />
             </li>
           ))}
@@ -234,7 +202,7 @@ export default function App() {
     <main className="cert-tool">
       <section className="cert-panel" aria-labelledby="cert-import-heading">
         <h2 id="cert-import-heading"><label htmlFor="cert-pem">导入 PEM 证书</label></h2>
-        <p id="cert-input-help">粘贴或选择本地 PEM 证书。浏览器在本地解析证书，并检查可读取的 OCSP 响应。</p>
+        <p id="cert-input-help">粘贴 PEM 内容或选择证书文件，浏览器会在本地解析证书。</p>
         <form
           onSubmit={(event) => {
             event.preventDefault();

@@ -127,8 +127,7 @@
 .cert-item[open] summary .ui-icon { transform: none; }
 .cert-summary-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .cert-subject { overflow-wrap: anywhere; font-size: 14px; font-weight: 600; }
-.cert-tags { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; }
-.cert-tag {
+.cert-expiry {
   padding: 2px 7px;
   border-radius: 999px;
   background: var(--site-soft);
@@ -137,7 +136,7 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.cert-tag[data-danger="true"] { background: #fae8e3; color: #903e35; }
+.cert-expiry[data-danger="true"] { background: #fae8e3; color: #903e35; }
 .cert-kind { color: var(--site-muted); font-size: 12px; }
 
 .cert-fields {
