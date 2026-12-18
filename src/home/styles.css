@@ -669,3 +669,85 @@ footer a {
   color: var(--orange);
   font-style: normal;
 }
+
+.diff-graphic {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  width: min(100%, 210px);
+}
+
+.diff-pane {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 11px;
+  width: 82px;
+}
+
+.diff-pane:first-child {
+  border-bottom-right-radius: 0;
+  border-right: 0;
+  border-top-right-radius: 0;
+}
+
+.diff-pane:last-child {
+  border-bottom-left-radius: 0;
+  border-left-color: rgba(35, 41, 37, 0.25);
+  border-top-left-radius: 0;
+}
+
+.diff-row {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  height: 10px;
+}
+
+.diff-row-plain {
+  background: rgba(35, 41, 37, 0.22);
+  border-radius: 2px;
+  height: 2px;
+  margin-block: 4px;
+  width: 100%;
+}
+
+.diff-row-short {
+  width: 68%;
+}
+
+.diff-row i {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.diff-row b {
+  border-radius: 2px;
+  display: block;
+  flex: 1;
+  height: 6px;
+}
+
+.diff-row-del i {
+  color: var(--orange);
+}
+
+.diff-row-del b {
+  background: var(--orange);
+}
+
+.diff-row-add i {
+  color: #465b2c;
+}
+
+.diff-row-add b {
+  background: var(--acid);
+}

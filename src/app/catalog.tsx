@@ -87,6 +87,16 @@ const entries = [
     kind: 'certificates',
     tone: 'dark',
   },
+  {
+    id: 'diff',
+    pageTitle: '文本对比 · Tool Box',
+    pageDescription: '在浏览器本地对比两段文本差异，支持 GitHub 风格分栏与统一视图及行内高亮。',
+    Page: lazyPage(() => import('../tools/diff/App')),
+    title: '文本对比',
+    description: '对比两段文本差异，支持分栏与 GitHub Diff 高亮。',
+    kind: 'diff',
+    tone: 'orange',
+  },
 ] as const;
 
 export const tools = entries.map(entry => ({

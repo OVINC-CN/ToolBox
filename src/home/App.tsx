@@ -5,6 +5,29 @@ import { Link } from 'react-router';
 import { tools } from '../app/catalog';
 
 function ToolGraphic({ kind }: { kind: string }) {
+  if (kind === 'diff') {
+    return (
+      <div className="tool-graphic diff-graphic" aria-hidden="true">
+        <div className="diff-pane">
+          <span className="diff-row diff-row-plain" />
+          <span className="diff-row diff-row-del">
+            <i>-</i>
+            <b />
+          </span>
+          <span className="diff-row diff-row-plain diff-row-short" />
+        </div>
+        <div className="diff-pane">
+          <span className="diff-row diff-row-plain" />
+          <span className="diff-row diff-row-add">
+            <i>+</i>
+            <b />
+          </span>
+          <span className="diff-row diff-row-plain diff-row-short" />
+        </div>
+      </div>
+    );
+  }
+
   if (kind === 'certificates') {
     return (
       <div className="tool-graphic certificates-graphic" aria-hidden="true">

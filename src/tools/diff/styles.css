@@ -1,0 +1,639 @@
+.diff-tool {
+  --diff-add-bg: #edf7ea;
+  --diff-add-gutter: #d8efd2;
+  --diff-add-border: #bdddb5;
+  --diff-add-inline: #bde6b4;
+  --diff-add-ink: #2b6735;
+
+  --diff-del-bg: #fbedeb;
+  --diff-del-gutter: #f6d7d3;
+  --diff-del-border: #ebbcb6;
+  --diff-del-inline: #f0bab3;
+  --diff-del-ink: #a6372c;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.diff-tool button,
+.diff-tool textarea,
+.diff-tool input {
+  font: inherit;
+}
+
+/* Unified input workspace card matching ToolSites panels */
+.diff-tool .diff-workspace {
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-panel-radius);
+  background: var(--site-surface);
+  overflow: hidden;
+}
+
+.diff-tool .diff-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  min-height: 58px;
+  padding: 10px 18px;
+  background: var(--site-surface);
+}
+
+.diff-tool .diff-options,
+.diff-tool .diff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.diff-tool .diff-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--site-muted);
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.diff-tool .diff-check:hover {
+  color: var(--site-ink);
+}
+
+.diff-tool .diff-check input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--site-accent);
+  cursor: pointer;
+}
+
+.diff-tool .diff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-control-radius);
+  background: var(--site-surface);
+  color: var(--site-ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.diff-tool .diff-btn:hover:not(:disabled) {
+  background: var(--site-subtle);
+  border-color: var(--site-line-strong);
+}
+
+.diff-tool .diff-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.diff-tool .diff-error {
+  margin: 0;
+  padding: 10px 18px;
+  border-top: 1px solid var(--diff-del-border);
+  background: var(--diff-del-bg);
+  color: var(--diff-del-ink);
+  font-size: 13px;
+}
+
+.diff-tool .diff-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-top: 1px solid var(--site-line);
+}
+
+.diff-tool .diff-input-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--site-surface);
+}
+
+.diff-tool .diff-input-card + .diff-input-card {
+  border-left: 1px solid var(--site-line);
+}
+
+.diff-tool .diff-input-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 16px;
+  background: var(--site-subtle);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.diff-tool .diff-input-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.diff-tool .diff-input-meta label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--site-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diff-tool .diff-side-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.diff-tool .diff-side-old {
+  background: var(--diff-del-bg);
+  color: var(--diff-del-ink);
+  border: 1px solid var(--diff-del-border);
+}
+
+.diff-tool .diff-side-new {
+  background: var(--diff-add-bg);
+  color: var(--diff-add-ink);
+  border: 1px solid var(--diff-add-border);
+}
+
+.diff-tool .diff-count {
+  flex: none;
+  color: var(--site-muted);
+  font-size: 12px;
+}
+
+.diff-tool .diff-input-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.diff-tool .diff-link-btn {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--site-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.diff-tool .diff-link-btn:hover:not(:disabled) {
+  background: var(--site-soft);
+}
+
+.diff-tool .diff-link-btn:disabled {
+  color: var(--site-line-strong);
+  cursor: not-allowed;
+}
+
+.diff-tool .diff-input-card textarea {
+  display: block;
+  width: 100%;
+  min-height: 210px;
+  padding: 14px 16px;
+  border: 0;
+  background: var(--site-surface);
+  color: var(--site-ink);
+  font: 13px/1.65 var(--font-ui), monospace;
+  resize: vertical;
+  tab-size: 2;
+}
+
+.diff-tool .diff-input-card textarea::placeholder {
+  color: var(--site-muted);
+}
+
+.diff-tool .diff-input-card textarea:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: -2px;
+}
+
+/* GitHub Diff structure harmonized with ToolSites palette */
+.diff-tool .gh-diff {
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-panel-radius);
+  background: var(--site-surface);
+  overflow: hidden;
+}
+
+.diff-tool .gh-diff-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  min-height: 50px;
+  padding: 8px 16px;
+  background: var(--site-subtle);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.diff-tool .gh-diff-summary,
+.diff-tool .gh-diff-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.diff-tool .gh-diffstat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.diff-tool .gh-stat-add {
+  color: var(--diff-add-ink);
+}
+
+.diff-tool .gh-stat-del {
+  color: var(--diff-del-ink);
+}
+
+.diff-tool .gh-stat-squares {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 2px;
+}
+
+.diff-tool .gh-sq {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+}
+
+.diff-tool .gh-sq-add {
+  background: var(--diff-add-ink);
+}
+
+.diff-tool .gh-sq-del {
+  background: var(--diff-del-ink);
+}
+
+.diff-tool .gh-sq-neutral {
+  background: var(--site-line);
+}
+
+.diff-tool .gh-diff-status {
+  color: var(--site-muted);
+  font-size: 12px;
+}
+
+.diff-tool .gh-segmented {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-control-radius);
+  background: var(--site-bg);
+}
+
+.diff-tool .gh-segmented button {
+  min-height: 26px;
+  padding: 2px 11px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--site-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diff-tool .gh-segmented button:hover:not([aria-pressed="true"]) {
+  background: var(--site-soft);
+  color: var(--site-ink);
+}
+
+.diff-tool .gh-segmented button[aria-pressed="true"] {
+  background: var(--site-soft);
+  box-shadow: inset 0 0 0 1px var(--site-accent);
+  color: var(--site-accent);
+}
+
+.diff-tool .gh-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.diff-tool .gh-nav-index {
+  color: var(--site-muted);
+  font-size: 12px;
+  min-width: 34px;
+  text-align: center;
+}
+
+.diff-tool .gh-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-control-radius);
+  background: var(--site-surface);
+  color: var(--site-ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.diff-tool .gh-ctrl-btn:hover:not(:disabled) {
+  background: var(--site-bg);
+  border-color: var(--site-line-strong);
+}
+
+.diff-tool .gh-ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.diff-tool .gh-copy-status {
+  color: var(--site-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.diff-tool .gh-diff-body {
+  overflow-x: auto;
+  background: var(--site-surface);
+}
+
+.diff-tool .gh-empty-state {
+  padding: 44px 20px;
+  text-align: center;
+  color: var(--site-muted);
+  font-size: 13px;
+}
+
+.diff-tool .gh-empty-state p {
+  margin: 0;
+}
+
+.diff-tool .gh-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  font: 13px/21px var(--font-ui), monospace;
+  color: var(--site-ink);
+}
+
+.diff-tool .gh-diff-body:not(.gh-wrap) .gh-table {
+  table-layout: auto;
+  min-width: 100%;
+}
+
+.diff-tool .gh-col-num {
+  width: 52px;
+}
+
+.diff-tool .gh-col-code {
+  width: calc(50% - 52px);
+}
+
+.diff-tool .gh-col-code-unified {
+  width: calc(100% - 104px);
+}
+
+.diff-tool .gh-num {
+  width: 52px;
+  min-width: 52px;
+  padding: 0 10px;
+  text-align: right;
+  vertical-align: top;
+  color: var(--site-muted);
+  user-select: none;
+  white-space: nowrap;
+  border-right: 1px solid var(--site-subtle);
+}
+
+.diff-tool .gh-table-split tr > td:nth-child(3) {
+  border-left: 1px solid var(--site-line);
+}
+
+.diff-tool .gh-code {
+  padding: 0 12px 0 8px;
+  vertical-align: top;
+  tab-size: 2;
+}
+
+.diff-tool .gh-code-inner {
+  position: relative;
+  padding-left: 16px;
+}
+
+.diff-tool .gh-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  user-select: none;
+  color: var(--site-muted);
+}
+
+.diff-tool .gh-text {
+  display: inline;
+  white-space: pre;
+}
+
+.diff-tool .gh-wrap .gh-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.diff-tool .gh-num.gh-ctx {
+  background: var(--site-surface);
+}
+
+.diff-tool .gh-code.gh-ctx {
+  background: var(--site-surface);
+}
+
+.diff-tool .gh-num.gh-add {
+  background: var(--diff-add-gutter);
+  color: var(--site-ink);
+  border-right-color: var(--diff-add-border);
+}
+
+.diff-tool .gh-code.gh-add {
+  background: var(--diff-add-bg);
+}
+
+.diff-tool .gh-code.gh-add .gh-marker {
+  color: var(--diff-add-ink);
+  font-weight: 600;
+}
+
+.diff-tool .gh-inline-add {
+  background: var(--diff-add-inline);
+  color: inherit;
+  border-radius: 2px;
+}
+
+.diff-tool .gh-num.gh-del {
+  background: var(--diff-del-gutter);
+  color: var(--site-ink);
+  border-right-color: var(--diff-del-border);
+}
+
+.diff-tool .gh-code.gh-del {
+  background: var(--diff-del-bg);
+}
+
+.diff-tool .gh-code.gh-del .gh-marker {
+  color: var(--diff-del-ink);
+  font-weight: 600;
+}
+
+.diff-tool .gh-inline-del {
+  background: var(--diff-del-inline);
+  color: inherit;
+  border-radius: 2px;
+}
+
+.diff-tool .gh-empty {
+  background: var(--site-bg);
+}
+
+/* GitHub-style hunk divider / expandable row in site palette */
+.diff-tool .gh-hunk-row {
+  border-top: 1px solid var(--site-line);
+  border-bottom: 1px solid var(--site-line);
+}
+
+.diff-tool .gh-table tbody tr.gh-hunk-row:first-child {
+  border-top: 0;
+}
+
+.diff-tool .gh-hunk-num {
+  padding: 0;
+  background: var(--site-soft);
+  color: var(--site-accent);
+  text-align: center;
+  vertical-align: middle;
+  border-right: 1px solid var(--site-line);
+  user-select: none;
+}
+
+.diff-tool .gh-expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--site-accent);
+  cursor: pointer;
+}
+
+.diff-tool .gh-expand-btn:hover {
+  background: var(--site-accent);
+  color: #ffffff;
+}
+
+.diff-tool .gh-hunk-cell {
+  padding: 0;
+  background: var(--site-bg);
+  color: var(--site-muted);
+  font-size: 12px;
+}
+
+.diff-tool .gh-hunk-static .gh-hunk-cell {
+  padding: 4px 12px;
+}
+
+.diff-tool .gh-hunk-expand-text {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--site-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.diff-tool .gh-hunk-expand-text:hover {
+  background: var(--site-soft);
+  color: var(--site-accent);
+}
+
+/* Focused change group highlight */
+.diff-tool .gh-row-active > td:first-child {
+  box-shadow: inset 3px 0 0 var(--site-accent);
+}
+
+@media (max-width: 820px) {
+  .diff-tool .diff-inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .diff-tool .diff-input-card + .diff-input-card {
+    border-left: 0;
+    border-top: 1px solid var(--site-line);
+  }
+
+  .diff-tool .diff-input-card textarea {
+    min-height: 160px;
+  }
+
+  .diff-tool .gh-table-split {
+    min-width: 680px;
+  }
+}
+
+@media (max-width: 640px) {
+  .diff-tool .diff-controls {
+    padding: 10px 12px;
+  }
+
+  .diff-tool .gh-diff-header {
+    padding: 8px 12px;
+  }
+
+  .diff-tool .gh-num {
+    width: 40px;
+    min-width: 40px;
+    padding: 0 6px;
+  }
+
+  .diff-tool .gh-col-num {
+    width: 40px;
+  }
+}

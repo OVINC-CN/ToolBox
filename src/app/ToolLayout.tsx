@@ -5,12 +5,45 @@ import logo from '/logo.svg?url';
 import { tools } from './catalog';
 import './tool-layout.css';
 
+const WIDE_STORAGE_KEY = 'toolbox:wide';
+
+function readWidePreference() {
+  try {
+    return window.localStorage.getItem(WIDE_STORAGE_KEY) === '1';
+  }
+  catch {
+    return false;
+  }
+}
+
+function writeWidePreference(wide: boolean) {
+  try {
+    window.localStorage.setItem(WIDE_STORAGE_KEY, wide ? '1' : '0');
+  }
+  catch {
+    return;
+  }
+}
+
 export default function ToolLayout() {
   const { pathname } = useLocation();
   const current = tools.find(tool => tool.id === pathname.split('/')[1].toLowerCase());
   const [open, setOpen] = useState(false);
+  const [wide, setWide] = useState(readWidePreference);
   const menu = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    function syncWide(event: StorageEvent) {
+      if (event.key === WIDE_STORAGE_KEY) {
+        setWide(event.newValue === '1');
+      }
+    }
+    window.addEventListener('storage', syncWide);
+    return () => {
+      window.removeEventListener('storage', syncWide);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) {
@@ -43,7 +76,7 @@ export default function ToolLayout() {
   }, [open]);
 
   return (
-    <div className="tool-site" data-tool={current?.id}>
+    <div className="tool-site" data-tool={current?.id} data-wide={wide ? 'true' : undefined}>
       <nav className="tool-nav" aria-label="工具导航">
         <div className="tool-nav-inner">
           <Link className="tool-brand" to="/" aria-label="返回 Tool Box 首页">
@@ -81,6 +114,23 @@ export default function ToolLayout() {
               ))}
             </ul>
           </div>
+          <button
+            type="button"
+            className="tool-width-toggle"
+            aria-pressed={wide}
+            aria-label={wide ? '还原默认宽度' : '切换全屏宽度'}
+            title={wide ? '还原默认宽度' : '切换全屏宽度'}
+            onClick={() => {
+              setWide((previous) => {
+                const next = !previous;
+                writeWidePreference(next);
+                return next;
+              });
+            }}
+          >
+            <Icon name={wide ? 'compress' : 'expand'} size={15} />
+            <span className="tool-width-label">{wide ? '默认宽度' : '全屏'}</span>
+          </button>
         </div>
       </nav>
       <div className="tool-content">

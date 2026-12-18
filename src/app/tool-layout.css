@@ -17,6 +17,10 @@
   width: min(calc(100% - 2 * var(--site-gutter)), 1600px);
   margin-inline: auto;
 }
+.tool-site[data-wide="true"] .tool-nav-inner,
+.tool-site[data-wide="true"] .tool-content {
+  width: calc(100% - 24px);
+}
 .tool-nav-inner {
   height: var(--nav-height);
   display: flex;
@@ -57,6 +61,33 @@
 .tool-site .ui-icon { display: inline-block; flex: none; vertical-align: -.15em; }
 .tool-nav .tool-trigger .ui-icon { width: 15px; height: 15px; }
 .tool-trigger[aria-expanded="true"] .ui-icon { transform: rotate(180deg); }
+.tool-nav .tool-width-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-control-radius);
+  background: var(--site-surface);
+  color: var(--site-ink);
+  font: 600 13px/1.5 var(--font-ui), monospace;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tool-nav .tool-width-toggle:hover {
+  border-color: var(--site-line-strong);
+  background: var(--site-subtle);
+}
+.tool-nav .tool-width-toggle[aria-pressed="true"] {
+  border-color: var(--site-accent);
+  background: var(--site-soft);
+  color: var(--site-accent);
+}
+.tool-nav .tool-width-toggle .ui-icon { width: 15px; height: 15px; }
 .tool-menu {
   position: absolute;
   z-index: 1;
@@ -109,4 +140,6 @@
   .tool-nav-inner { gap: 8px; }
   .tool-switch { padding-left: 8px; }
   .tool-menu { left: auto; right: 0; max-width: calc(100vw - 28px); }
+  .tool-nav .tool-width-toggle { padding: 4px 10px; }
+  .tool-nav .tool-width-label { display: none; }
 }
