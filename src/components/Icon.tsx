@@ -23,6 +23,8 @@ const strokes = {
     </>
   ),
   chevron: <path d="m6 9 6 6 6-6" />,
+  expand: <path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6" />,
+  compress: <path d="M19 10h-5V5M5 14h5v5M14 10l6-6M10 14l-6 6" />,
 };
 
 type IconName = keyof typeof filled | keyof typeof strokes;
